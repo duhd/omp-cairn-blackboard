@@ -13,6 +13,29 @@ The package ships these pieces:
 - A marketplace catalog: `.omp-plugin/marketplace.json` (keep its `version` equal to `package.json`)
 - An always-applied rule for the agent: `rules/cairn-mindset.md` (when and how to use the board). It is the only LLM guidance outside skills and tool descriptions; never write guidance into a user's `AGENTS.md`
 
+## Running inside Orca
+
+Check, don't assume: `orca status` and `orca repo list` answer only inside an Orca
+session; the workspace path tells you which repo you are in.
+
+Learn the surface from Orca itself — never copy command lists into this file:
+- `orca agent-context --json` — full CLI schema.
+- `orca skills get orca-cli` and `orca skills get orchestration` — version-matched
+  guides for worktrees, terminals, and agent-to-agent messages.
+
+Before work that could collide, look for sibling sessions: `orca worktree ps` and
+`orca bot work list`. Reuse or ask them instead of opening a second workspace for
+the same job.
+
+Message another session instead of editing its workspace:
+`orca orchestration send --subject "<what you need>" --to dispatch:<id> --type question`
+(valid types: question, handoff, status, worker_done, merge_ready, escalation,
+decision_gate, dispatch); `orca orchestration reply --id <msg> --body "<answer>"`;
+raw terminal: `orca terminal send|read|wait --terminal <id>`.
+Cross-project coordination links by reference (PR, issue, board), never by copying
+context. Bots additionally use `orca bot item`; that is their own rule file, not
+this one.
+
 ## Architecture & Data Flow
 
 ```
